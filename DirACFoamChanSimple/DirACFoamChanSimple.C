@@ -188,7 +188,7 @@ Foam::solvers::DirACFoamChanSimple::~DirACFoamChanSimple()
 void Foam::solvers::DirACFoamChanSimple::preSolve()
 {
     // Read the controls
-    readControls();
+    //readControls();
 
     if ((mesh.dynamic() || MRF.size()) && !Uf.valid())
     {
@@ -264,5 +264,33 @@ void Foam::solvers::DirACFoamChanSimple::postCorrector()
 void Foam::solvers::DirACFoamChanSimple::postSolve()
 {}
 
+void Foam::solvers::DirACFoamChanSimple::motionCorrector()
+{
+    // No mesh-motion correction required for this solver
+}
+
+
+void Foam::solvers::DirACFoamChanSimple::momentumTransportPredictor()
+{
+    // No momentum-transport prediction required
+}
+
+
+void Foam::solvers::DirACFoamChanSimple::thermophysicalTransportPredictor()
+{
+    // No thermophysical-transport prediction required
+}
+
+
+void Foam::solvers::DirACFoamChanSimple::momentumTransportCorrector()
+{
+    // No momentum-transport correction required
+}
+
+
+void Foam::solvers::DirACFoamChanSimple::thermophysicalTransportCorrector()
+{
+    // No thermophysical-transport correction required
+}
 
 // ************************************************************************* //

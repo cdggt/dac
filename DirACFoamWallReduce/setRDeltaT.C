@@ -54,7 +54,7 @@ void Foam::solvers::DirACFoamWallReduce::setRDeltaT()
 
     // Set the reciprocal time-step from the local Courant number
     // and maximum and minimum time-steps
-    rDeltaT.ref() = fvc::surfaceSum(mag(phi))()()/((2*maxCo)*mesh.V());
+    rDeltaT.primitiveFieldRef() = fvc::surfaceSum(mag(phi))().primitiveField()/((2*maxCo)*mesh.V());
     if (pimpleDict.found("maxDeltaT"))
     {
         rDeltaT.max(1/pimpleDict.lookup<scalar>("maxDeltaT"));

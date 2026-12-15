@@ -60,7 +60,7 @@ void Foam::solvers::DirACFoamWallReduce::correctDiNum()
             mesh.magSf()
 	   *kappaS_
            *mesh.surfaceInterpolation::deltaCoeffs()
-        )()()
+        )
        /(mesh.V()*rhoS_*CpS_)
        *runTime.deltaT()
     );
@@ -80,7 +80,7 @@ void Foam::solvers::DirACFoamWallReduce::correctDiNum()
             mesh.magSf()
            *D0_
            *mesh.surfaceInterpolation::deltaCoeffs()
-        )()()
+        )
        /(mesh.V())
        *runTime.deltaT()
     );
@@ -689,5 +689,33 @@ void Foam::solvers::DirACFoamWallReduce::postCorrector()
 void Foam::solvers::DirACFoamWallReduce::postSolve()
 {}
 
+void Foam::solvers::DirACFoamWallReduce::motionCorrector()
+{
+    // No mesh-motion correction required for this solver
+}
+
+
+void Foam::solvers::DirACFoamWallReduce::momentumTransportPredictor()
+{
+    // No momentum-transport prediction required
+}
+
+
+void Foam::solvers::DirACFoamWallReduce::thermophysicalTransportPredictor()
+{
+    // No thermophysical-transport prediction required
+}
+
+
+void Foam::solvers::DirACFoamWallReduce::momentumTransportCorrector()
+{
+    // No momentum-transport correction required
+}
+
+
+void Foam::solvers::DirACFoamWallReduce::thermophysicalTransportCorrector()
+{
+    // No thermophysical-transport correction required
+}
 
 // ************************************************************************* //

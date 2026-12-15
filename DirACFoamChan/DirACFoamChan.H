@@ -240,6 +240,21 @@ public:
         //- Called after the PIMPLE loop at the end of the time-step
         virtual void postSolve();
 
+//- Mesh/motion correction hook
+void motionCorrector() override;
+
+//- Momentum-transport predictor hook
+void momentumTransportPredictor() override;
+
+//- Thermophysical-transport predictor hook
+void thermophysicalTransportPredictor() override;
+
+//- Momentum-transport corrector hook
+void momentumTransportCorrector() override;
+
+//- Thermophysical-transport corrector hook
+void thermophysicalTransportCorrector() override;
+
 
     // Member Operators
 
